@@ -1,0 +1,992 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-HK"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;瑞士十日尋幽探秘之旅&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- 載入 Tailwind CSS --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- 載入 FontAwesome 圖示庫 (替換原本的 Lucide Icons) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- 載入 React 與 ReactDOM --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- 載入 Babel 供瀏覽器即時編譯 JSX --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- 自訂 CSS 動畫與樣式 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes blob {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>0% { transform: translate(0px, 0px) scale(1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>33% { transform: translate(30px, -50px) scale(1.1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>66% { transform: translate(-20px, 20px) scale(0.9); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>100% { transform: translate(0px, 0px) scale(1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes dash {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to { stroke-dashoffset: -10; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-blob { animation: blob 7s infinite; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animation-delay-2000 { animation-delay: 2s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animation-delay-4000 { animation-delay: 4s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-dash { animation: dash 1s linear infinite; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-fade-in { animation: fade-in 0.3s ease-out forwards; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes slide-up {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>from { opacity: 0; transform: translateY(20px) scale(0.95); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>to { opacity: 1; transform: translateY(0) scale(1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.animate-slide-up { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,0.1); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.custom-scrollbar::-webkit-scrollbar { width: 6px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html { scroll-behavior: smooth; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="root"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- React 應用程式代碼 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script type="text/babel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const { useState, useEffect } = React;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// --- FontAwesome 圖示映射元件 ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const lucideToFa = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Compass: 'fa-solid fa-compass',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Cloud: 'fa-solid fa-cloud',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Snowflake: 'fa-regular fa-snowflake',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Mountain: 'fa-solid fa-mountain',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Utensils: 'fa-solid fa-utensils',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Train: 'fa-solid fa-train',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Info: 'fa-solid fa-circle-info',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Clock: 'fa-regular fa-clock',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>MapPin: 'fa-solid fa-location-dot',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>X: 'fa-solid fa-xmark',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Camera: 'fa-solid fa-camera',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>AlertTriangle: 'fa-solid fa-triangle-exclamation',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Wind: 'fa-solid fa-wind',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Heart: 'fa-solid fa-heart',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Navigation: 'fa-solid fa-location-arrow',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Ticket: 'fa-solid fa-ticket',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Plane: 'fa-solid fa-plane',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Timer: 'fa-solid fa-stopwatch',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Menu: 'fa-solid fa-bars',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Calculator: 'fa-solid fa-calculator',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ArrowRightLeft: 'fa-solid fa-right-left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ListChecks: 'fa-solid fa-list-check',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>CheckCircle2: 'fa-solid fa-circle-check',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Circle: 'fa-regular fa-circle',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ChevronLeft: 'fa-solid fa-chevron-left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ChevronRight: 'fa-solid fa-chevron-right'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const Icon = ({ name, size = 24, className = '' }) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const faClass = lucideToFa[name] || 'fa-solid fa-circle-question';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return &lt;i className={`${faClass} ${className}`} style={{ fontSize: size }}&gt;&lt;/i&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// --- 資料區 (Data) ---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const checklistData = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: '文件與財務', icon: '📄',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: ['護照 (正本與影本)', 'Swiss Travel Pass (電子/紙本)', '機票與住宿確認單', '信用卡 (需先設定預借現金PIN碼)', '瑞士法郎現金 (少量即可，多數皆可刷卡)', '海外旅遊平安險證明']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: '衣物與配件 (洋蔥式穿法)', icon: '🧥',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: ['防風防水外套 (Gore-Tex材質佳)', '保暖中層 (抓絨衣或輕羽絨外套)', '吸濕排汗內衣褲', '好走防滑的防水健行鞋', '抗UV墨鏡 (雪地防雪盲症必備！)', '保暖毛帽、圍巾與防風手套', '發熱衣與發熱褲']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: '電子產品', icon: '🔌',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: ['萬國轉接頭 (瑞士為三腳扁型 J型 或 雙腳圓型 C型)', '高容量行動電源與充電線', '手機 (請預先下載 SBB 與離線地圖)', '相機、記憶卡與備用電池', '歐洲 eSIM 或 實體上網卡']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: '個人藥品與保養', icon: '💊',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: ['個人常備藥物 (感冒/腸胃/暈車/止痛)', '高山症預防藥物 (如丹木斯 Diamox)', '高係數防曬乳與護唇膏', '高保濕乳液 (瑞士高山氣候極度乾燥)', '牙刷牙膏 (部分環保飯店不主動提供)']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: '實用旅行小物', icon: '🎒',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: ['隨身水壺 (路邊噴泉皆為純淨山泉水可直飲)', '輕便雨具 (摺疊傘或輕便雨衣)', '防竊貼身隱形小包', '環保購物袋 (超市採買烤雞必備)', '瑞士刀 (提醒：搭機務必放入托運行李)']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const itineraryData = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 1, date: '3/29', title: '蘇黎世甜點序幕', subtitle: '初抵瑞士，巧克力之旅', distance: '車程 4hr', transportCost: '$0 (STP)', mainIcon: '🍫', food: '馬卡龍、蘇黎世小牛肉', themeColor: 'from-amber-200 to-orange-400', mapPos: { x: 75, y: 15 }, mapLabelOffset: 'left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '00:25', event: '香港國際機場 (HKG) 起飛。', type: 'flight', location: 'Hong Kong International Airport', details: { transport: '飛機起飛 (飛行時間 13 小時)', stpCoverage: 'N/A', description: '懷著期待的心情，搭乘凌晨航班 (00:25) 出發前往蘇黎世！' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '07:30', event: '抵達蘇黎世機場 (ZRH)。辦理入境、提取行李。', type: 'flight', location: 'Zurich Airport', details: { transport: '飛機抵達', stpCoverage: 'N/A', description: '正式抵達瑞士，開啟尋幽探秘之旅。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:30', event: '於機場火車站寄存大件行李。早餐：機場內 Sprüngli 購買招牌馬卡龍 (CHF 15 / 約 HKD 132)。', type: 'food', location: 'Confiserie Sprüngli Zurich Airport', details: { description: 'Sprüngli 是瑞士1836年創立的頂級巧克力甜點品牌，其招牌 Luxemburgerli (馬卡龍) 體積較小且口感極其輕盈。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: 'Lindt Home of Chocolate：參觀全球最大巧克力噴泉。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Lindt%20Home%20of%20Chocolate.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9MaW5kdCBIb21lIG9mIENob2NvbGF0ZS5qcGciLCJpYXQiOjE3NzE4OTk4NDMsImV4cCI6MTgwMzQzNTg0M30.QvRFaWmSZeSJqH3nZGJ965QPY5ShAGixylR91I3tXiw', location: 'Lindt Home of Chocolate', details: { transport: '搭乘火車 S8/S24 由 Zurich Airport/HB 至 Kilchberg 站 (約20分) + 步行 10分。', stpCoverage: '交通免費 (STP全包)', description: '2020年開幕的瑞士蓮巧克力之家，擁有高達9.3公尺的全球最大巧克力噴泉。館內展示了可可豆的歷史與巧克力製作工藝，並有無限制試吃區。', openTime: '10:00 - 18:00', ticket: '門票 CHF 15 (約 HKD 132，STP 不包含且需預約)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '12:30', event: '午餐：Zeughauskeller (蘇黎世市中心)。特色：蘇黎世小牛肉 (CHF 40 / 約 HKD 352)。', type: 'food', location: 'Zeughauskeller, Zurich', details: { transport: '火車 Kilchberg 回 Zürich HB (約20分) + 路面電車至市區。', stpCoverage: '交通免費 (STP全包)', description: '建於1487年的前軍械庫改建而成的傳統餐廳。必吃 Zürcher Geschnetzeltes (蘇黎世小牛肉佐蘑菇奶油醬) 搭 Rösti 薯餅。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '搭乘火車前往 Grindelwald (需在 Interlaken Ost 轉車)。', type: 'transport', location: 'Zurich HB', details: { transport: '瑞士國鐵 (Zürich HB -&gt; Interlaken Ost -&gt; Grindelwald)，約 2.5 - 3 小時。', stpCoverage: '車資全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '17:30', event: '辦理入住，Central Hotel Wolter。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '19:00', event: '晚餐：飯店餐廳享用傳統瑞士料理 (CHF 35 / 約 HKD 308)。', type: 'food', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 2, date: '3/30', title: '格林德瓦冒險', subtitle: 'First 山頂與懸崖絕景', distance: '纜車 25min', transportCost: '$18 (5折)', mainIcon: '⛰️', food: '瑞士薯餅 (Rösti)', themeColor: 'from-sky-300 to-blue-500', mapPos: { x: 40, y: 50 }, mapLabelOffset: 'top',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:00', event: '由 Central Hotel Wolter 出發。享用飯店早餐。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:30', event: 'First Cliff Walk：搭纜車至山頂，走懸崖步道。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/First%20Cliff%20Walk.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9GaXJzdCBDbGlmZiBXYWxrLmpwZyIsImlhdCI6MTc3MTg5OTc5OSwiZXhwIjoxODAzNDM1Nzk5fQ.OLVUG_Nj_klJViRVeR0K_1ADAXI2wypMpmvqpT0uKsg', location: 'First Cliff Walk presented by Tissot', details: { transport: '步行 10 分鐘至 Grindelwald BGF 纜車站，搭乘纜車直達 First 山頂 (約25分鐘)。', stpCoverage: '纜車享 5 折 (單程約 CHF 18 / 約 HKD 158)', description: '由 Tissot 贊助的 First 懸崖步道，沿著阿爾卑斯陡峭岩壁建造，盡頭有延伸 45 公尺的玻璃觀景台，可將艾格峰 (Eiger) 絕美冰河盡收眼底。', openTime: '纜車約 08:30 - 16:30 (視天氣)', ticket: '懸崖步道免費 (包含於纜車票內)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '13:00', event: '午餐：Berggasthaus First 山頂餐廳，推薦薯餅 Rösti (CHF 25 / 約 HKD 220)。', type: 'food', location: 'Berggasthaus First', details: { description: '擁有無敵山景的露天座位，推薦品嚐瑞士傳統 Rösti 薯餅。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '體驗冒險活動 或步行至 Bachalpsee 湖。', type: 'attraction', image: '', location: 'Grindelwald First', details: { transport: '山頂步行或參與活動下山。', stpCoverage: '活動需額外付費', description: 'First 被稱為冒險天堂，提供 Flyer (高空飛索)、Glider (神鷹飛索)、Mountain Cart (山地卡丁車) 等活動。若雪況允許，健行至 Bachalpsee 高山湖泊約需單程 50 分鐘。', ticket: '冒險活動單項約 CHF 31 起 (約 HKD 273，STP無折扣)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '17:00', event: '下山回到小鎮，逛 Grindelwald 運動用品店。', type: 'activity', location: 'Grindelwald' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '18:00', event: '返回飯店 Central Hotel Wolter 休息。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 3, date: '3/31', title: '雪朗峰巔峰對決', subtitle: '360 度阿爾卑斯全景', distance: '車程 1.5hr', transportCost: '$42.8 (5折)', mainIcon: '🏔️', food: '007 主題漢堡', themeColor: 'from-blue-200 to-cyan-500', mapPos: { x: 30, y: 60 }, mapLabelOffset: 'left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:00', event: '由 Central Hotel Wolter 出發。前往火車站。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:30', event: '火車 Grindelwald 往 Lauterbrunnen 瀑布鎮。', type: 'transport', location: 'Grindelwald Station', details: { transport: '登山火車 Grindelwald -&gt; Zweilütschinen -&gt; Lauterbrunnen (約35分)。', stpCoverage: '車資全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: 'Lauterbrunnen 瀑布鎮短暫停留。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Lauterbrunnen.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9MYXV0ZXJicnVubmVuLmpwZyIsImlhdCI6MTc3MTg5OTgzNSwiZXhwIjoxODAzNDM1ODM1fQ.EPXZ9iTEiXZ0y5CSjWO818RrVnEaJamVp0_h1zntNMk', location: 'Lauterbrunnen', details: { description: '被譽為「瀑布鎮」的 U 型冰河谷，擁有 72 道瀑布，最著名的是高達 300 公尺的 Staubbach 瀑布，也是《魔戒》瑞文戴爾的靈感來源。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:30', event: '登上 Schilthorn (雪朗峰)。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Schilthorn%20.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9TY2hpbHRob3JuIC5qcGciLCJpYXQiOjE3NzE4OTk4NjksImV4cCI6MTgwMzQzNTg2OX0.Oe6BvetWlWK9ARkhvGO1V8bZxyDu11-PKvX6SBKUQyA', location: 'Schilthorn', details: { transport: '巴士至 Stechelberg (15分) + 轉乘 4 段高空纜車直達山頂 (約30分)。', stpCoverage: 'Mürren前免費，Mürren至山頂 5折 (來回約 CHF 42.8 / 約 HKD 377)', description: '海拔 2970 公尺，是 1969 年 007 電影《女王密使》拍攝地。這裡擁有阿爾卑斯山最美的 360 度全景，可一覽少女峰、僧侶峰、艾格峰的雄姿。', openTime: '08:00 - 17:00 (每30分一班纜車)', ticket: 'STP 持有者享半價' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '12:30', event: '午餐：Piz Gloria 旋轉餐廳。007 主題漢堡 (CHF 35 / 約 HKD 308)。', type: 'food', location: 'Piz Gloria', details: { description: '世界第一家建在山頂的旋轉餐廳，45分鐘旋轉一圈。必點印有 007 Logo 的特製漢堡。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '下行至 Mürren (米倫) 懸崖小鎮。', type: 'activity', image: '', location: 'Mürren', details: { transport: '搭乘纜車由山頂下行至 Mürren 站。', description: '座落於海拔 1650 公尺懸崖上的無車小鎮，極其寧靜，保留了傳統的阿爾卑斯木屋風情。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '17:00', event: '返回格林德瓦。', type: 'transport', location: 'Grindelwald Station' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '17:30', event: '返回飯店 Central Hotel Wolter 休息。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 4, date: '4/1', title: '布里恩茨湖之美', subtitle: '絕美湖景與朝聖', distance: '車/船 1.5hr', transportCost: '$0 (STP)', mainIcon: '⛴️', food: '炸魚塊', themeColor: 'from-cyan-300 to-blue-600', mapPos: { x: 48, y: 55 }, mapLabelOffset: 'right',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:00', event: '由 Central Hotel Wolter 出發。前往火車站。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: '搭火車至 Interlaken Ost 準備搭船。', type: 'transport', location: 'Interlaken Ost', details: { transport: '火車約 35 分鐘。', stpCoverage: '車資全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:30', event: '布里恩茨湖 (Lake Brienz) 遊船。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Lake%20Brienz.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9MYWtlIEJyaWVuei5qcGciLCJpYXQiOjE3NzE4OTk4MjIsImV4cCI6MTgwMzQzNTgyMn0.zszckKrN5gQFsWpxT1PWB-AIJCXf_cQAIgkx6rzjUtY', location: 'Lake Brienz', details: { transport: 'Interlaken Ost 碼頭搭乘遊船至 Iseltwald。', stpCoverage: '船票全免 (STP全包)', description: '被稱為瑞士最純淨的湖泊，因富含冰河微粒，在陽光折射下呈現不可思議的 Tiffany 綠松石藍色。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '11:30', event: 'Iseltwald 下船：朝聖鋼琴碼頭。', type: 'activity', image: '', location: 'Iseltwald Landing Stage', details: { description: '因韓劇《愛之迫降》男主角玄彬在此彈琴而爆紅的寧靜小漁村。', ticket: '走向碼頭前端拍照需支付小額費用 (約 CHF 5 / 約 HKD 44)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '13:00', event: '午餐：Restaurant Du Lac，推薦炸魚塊 (CHF 30 / 約 HKD 264)。', type: 'food', location: 'Restaurant Du Lac, Interlaken', details: { description: '品嚐來自瑞士湖泊的新鮮漁獲 (Egli - 歐洲鱸魚)。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '15:00', event: '哈德昆觀景台 (Harder Kulm)。', type: 'attraction', image: '', location: 'Harder Kulm', details: { transport: '步行至 Interlaken Ost 旁纜車站，搭乘紅色斜坡纜車 (約10分)。', stpCoverage: '纜車享 5 折 (來回約 CHF 20 / 約 HKD 176)', description: '擁有兩湖之城最佳視角！建於懸崖上的雙湖橋觀景台，左擁布里恩茨湖、右抱圖恩湖，正前方是少女三峰。', openTime: '依季節調整，通常 09:10 - 20:55' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '17:30', event: '返回飯店 Central Hotel Wolter 整理行李。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 5, date: '4/2', title: '前往策馬特', subtitle: '山王之城的初見', distance: '火車 3hr', transportCost: '$0 (STP)', mainIcon: '🚂', food: 'Brown Cow 漢堡', themeColor: 'from-indigo-300 to-purple-500', mapPos: { x: 20, y: 80 }, mapLabelOffset: 'left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:00', event: '辦理退房，由 Central Hotel Wolter 出發前往火車站。', type: 'hotel', location: 'Central Hotel Wolter, Dorfstrasse 93, 3818 Grindelwald, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: '搭火車前往 Zermatt 策馬特。', type: 'transport', location: 'Spiez Station', details: { transport: '火車 Grindelwald -&gt; Interlaken Ost -&gt; Spiez -&gt; Visp -&gt; Zermatt (約 3-3.5 小時)。', stpCoverage: '車資全免 (STP全包)', description: 'Visp 到 Zermatt 這段鐵路景觀極佳，建議坐在列車左側。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '12:30', event: '抵達策馬特入住 Hotel Testa Grigia。', type: 'hotel', location: 'Hotel Testa Grigia, Bahnhofstrasse 21, 3920 Zermatt, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '13:00', event: '午餐：Brown Cow Pub 漢堡三明治 (CHF 25 / 約 HKD 220)。', type: 'food', location: 'Brown Cow Pub, Zermatt' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '小鎮散步：Hinterdorf 老屋區。', type: 'activity', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Zermatt%20Village%20Walk.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9aZXJtYXR0IFZpbGxhZ2UgV2Fsay5qcGciLCJpYXQiOjE3NzE4OTk4ODEsImV4cCI6MTgwMzQzNTg4MX0.P_F6vfduO5VhpA9ivR9lAuCv1lSYS43c-PVlGcm9vyg', location: 'Hinterdorfstrasse, Zermatt', details: { description: '策馬特最古老的區域，保存了建於 15-19 世紀的傳統木造穀倉與高腳屋。其底部有一塊圓形大石板用來防止老鼠攀爬偷吃糧食。免費參觀。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '16:30', event: 'Kirchbrücke 橋：等待馬特洪峰的日落金山。', type: 'attraction', image: '', location: 'Kirchbrücke, Zermatt', details: { description: '位於教堂旁的橋樑，是拍攝馬特洪峰 (Matterhorn) 與河流同框的最經典機位。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '18:00', event: '返回飯店 Hotel Testa Grigia 休息。', type: 'hotel', location: 'Hotel Testa Grigia, Bahnhofstrasse 21, 3920 Zermatt, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 6, date: '4/3', title: '世界之巔 Gornergrat', subtitle: '經典登山齒軌火車', distance: '火車 33min', transportCost: '$46 (5折)', mainIcon: '🏔️', food: '起司鍋 (Fondue)', themeColor: 'from-slate-300 to-gray-600', mapPos: { x: 28, y: 90 }, mapLabelOffset: 'bottom',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:00', event: '由 Hotel Testa Grigia 出發。享用飯店早餐。', type: 'hotel', location: 'Hotel Testa Grigia, Bahnhofstrasse 21, 3920 Zermatt, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:30', event: '搭乘 Gornergrat 登山火車。', type: 'transport', location: 'Gornergrat Bahn', details: { transport: '由策馬特火車站對面的 Gornergrat Bahn 搭乘齒軌火車 (約33分鐘直達山頂)。', stpCoverage: '車票享 5 折 (來回約 CHF 46-63 / 約 HKD 405-554)', description: '建於1898年，是歐洲最高的露天齒軌鐵路。強烈建議坐在「行進方向的右側」，才能沿途飽覽馬特洪峰。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:00', event: 'Gornergrat 山頂觀景台。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Gornergrat.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9Hb3JuZXJncmF0LmpwZyIsImlhdCI6MTc3MTg5OTgxNiwiZXhwIjoxODAzNDM1ODE2fQ.ur7bJXf45EG4wZMfhuR2WABT0DgDvAuLmFgKkPKW6Jc', location: 'Gornergrat Observation Deck', details: { description: '海拔 3,089 公尺。在此可毫無遮蔽地欣賞山王「馬特洪峰」及阿爾卑斯山區第二大冰河「戈爾內冰河」(Gornergletscher)。', openTime: '首班車約 07:00 / 末班車 18:00 (依季節變更)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '12:30', event: '下山至 Rotenboden 站看 Riffelsee 倒影。', type: 'attraction', image: '', location: 'Riffelsee', details: { transport: '搭火車下行一站至 Rotenboden，步行 10 分鐘可達湖邊。', description: '若湖面未結冰，這裡是拍攝「馬特洪峰完美倒影」的世界級聖地。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:00', event: '午餐：Restaurant saycheese! 享用起司鍋 (CHF 45 / 約 HKD 396)。', type: 'food', image: '', location: 'Restaurant saycheese! Zermatt', details: { description: '策馬特極受歡迎的傳統瑞士餐廳，必嚐正宗的 Cheese Fondue。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '16:00', event: 'Matterhorn Museum 馬特洪峰博物館。', type: 'activity', location: 'Matterhorn Museum - Zermatlantis', details: { stpCoverage: '門票免費 (憑 STP 作為博物館通行證入內)', description: '位於地下的沉浸式博物館。詳細記錄了 1865 年 Edward Whymper 首次登頂馬特洪峰的壯舉，以及下山時繩索斷裂導致4人喪生的悲慘歷史。', openTime: '15:00 - 18:00', ticket: '原價 CHF 12 (約 HKD 106，STP免費)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '18:00', event: '返回飯店 Hotel Testa Grigia 休息。', type: 'hotel', location: 'Hotel Testa Grigia, Bahnhofstrasse 21, 3920 Zermatt, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 7, date: '4/4', title: '轉場琉森', subtitle: '從山城到歷史之都', distance: '火車 3hr', transportCost: '$0 (STP)', mainIcon: '🌉', food: '巷弄小館料理', themeColor: 'from-slate-300 to-blue-600', mapPos: { x: 60, y: 45 }, mapLabelOffset: 'bottom',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:00', event: '辦理退房，策馬特最後巡禮，購買伴手禮。', type: 'hotel', location: 'Hotel Testa Grigia, Bahnhofstrasse 21, 3920 Zermatt, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '11:00', event: '搭乘火車前往琉森 (Luzern)。', type: 'transport', location: 'Zermatt Station', details: { transport: '火車 Zermatt -&gt; Visp -&gt; Bern -&gt; Luzern (約 3 小時 15 分鐘)。', stpCoverage: '車資全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '抵達琉森入住 Hotel Central Luzern。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '15:30', event: '步行至 Kapellbrücke (卡貝爾橋)。', type: 'attraction', image: '', location: 'Chapel Bridge, Lucerne', details: { description: '建於 1333 年，是歐洲最古老的木造廊橋，也是琉森的地標。橋內屋頂有 17 世紀繪製的三角形彩繪畫作，紀錄了琉森的歷史。', openTime: '24小時開放', ticket: '免費參觀' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '16:00', event: 'Lion Monument (垂死獅子像) 與穆塞格城牆。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Lion%20Monument.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9MaW9uIE1vbnVtZW50LmpwZyIsImlhdCI6MTc3MTg5OTg0OSwiZXhwIjoxODAzNDM1ODQ5fQ._PvUCaFnl3A79Hqz29U-vGeHwQ-l0Y2XfotgZNCE_y8', location: 'Lion Monument, Lucerne', details: { description: '馬克吐溫譽為「世界上最悲傷、最感人的石雕」。紀念 1792 年法國大革命期間，為保護法王路易十六而英勇戰死的 786 名瑞士僱傭兵。', openTime: '24小時開放', ticket: '免費參觀' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '19:00', event: '晚餐：舊城區巷弄小館 (CHF 40 / 約 HKD 352)。', type: 'food', location: 'Lucerne Old Town' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '21:00', event: '返回飯店 Hotel Central Luzern 休息。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 8, date: '4/5', title: '瑞吉山', subtitle: '瑞士最受歡迎觀光體驗', distance: '車/船 4hr', transportCost: '$0 (STP)', mainIcon: '👑', food: '景觀餐廳午餐', themeColor: 'from-indigo-200 to-sky-500', mapPos: { x: 70, y: 38 }, mapLabelOffset: 'left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:30', event: '由 Hotel Central Luzern 出發。享用飯店早餐。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:00', event: '琉森碼頭搭船至 Vitznau。', type: 'transport', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Lake%20Luzern%20Cruise.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9MYWtlIEx1emVybiBDcnVpc2UuanBnIiwiaWF0IjoxNzcxODk5ODI5LCJleHAiOjE4MDM0MzU4Mjl9.KjgY8WvqmtCYj_qYDIX2y0HdAFZt4qSAeUQ58ADvylI', location: 'Lucerne Pier', details: { transport: '琉森火車站前碼頭搭乘遊船至 Vitznau (約1小時)。', stpCoverage: '船票全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:00', event: '轉乘登山火車上 Mt. Rigi 瑞吉山。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/mt-rigi.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9tdC1yaWdpLmpwZyIsImlhdCI6MTc3MTg5OTg1OSwiZXhwIjoxODAzNDM1ODU5fQ.eaVAJHynvWVvMsNJLKVC_udajPzZoCvZZn-3fuz-XWU', location: 'Rigi Kulm', details: { transport: 'Vitznau 下船後直駁紅色登山齒軌火車至山頂 Rigi Kulm (約30分)。', stpCoverage: '火車全免 (STP 100% 完全覆蓋！)', description: '被稱為「山巒皇后」(Queen of the Mountains)。擁有歐洲第一條登山齒軌鐵路 (1871年開通)。登頂後可俯瞰 13 個湖泊與德國黑森林，坡度平緩，極適合輕鬆健行。', openTime: '全年無休' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '12:30', event: '山頂午餐：Rigi Kulm Hotel 景觀餐廳 (CHF 30 / 約 HKD 264)。', type: 'food', location: 'Rigi Kulm Hotel' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '14:30', event: '搭纜車降至 Weggis，散步至碼頭搭船回琉森。', type: 'transport', location: 'Weggis', details: { transport: '搭乘火車下行至 Rigi Kaltbad，轉乘高空纜車至 Weggis 鎮，步行 15 分鐘至碼頭搭船回琉森。', stpCoverage: '纜車與船票皆全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '16:30', event: '自由購物時間 (琉森天鵝廣場 Bucherer)。', type: 'activity', location: 'Bucherer, Lucerne' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '18:00', event: '返回飯店 Hotel Central Luzern 休息。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 9, date: '4/6', title: '琉森深度遊', subtitle: '科技與工藝之旅', distance: '市區公車', transportCost: '$0 (STP)', mainIcon: '🏛️', food: '民俗表演晚餐', themeColor: 'from-yellow-200 to-amber-500', mapPos: { x: 55, y: 35 }, mapLabelOffset: 'top',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: '由 Hotel Central Luzern 出發。前往交通博物館。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:00', event: 'Swiss Museum of Transport 交通博物館。', type: 'attraction', image: 'https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/Swiss%20Museum%20of%20Transport.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9Td2lzcyBNdXNldW0gb2YgVHJhbnNwb3J0LmpwZyIsImlhdCI6MTc3MTg5OTg3NSwiZXhwIjoxODAzNDM1ODc1fQ.rq444tTnNojQsuKTAMSO9varRgje_-gx_mHOOI3rDQk', location: 'Swiss Museum of Transport', details: { transport: '琉森車站搭乘 6、8 號公車或區間火車約 10 分鐘抵達。', stpCoverage: '市內交通全免，門票享 5 折 (約 CHF 17.5 / 約 HKD 154)', description: '瑞士最受歡迎、參觀人數最多的博物館！展出逾 3000 件展品，涵蓋火車、汽車、船隻、飛機及太空科技發展史。極具互動性，還有模擬飛行與挖土機體驗。', openTime: '10:00 - 17:00', ticket: '原價 CHF 35 (約 HKD 308，持STP享半價優惠)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '13:30', event: '午餐：博物館內餐廳或市區咖啡廳。', type: 'food', location: 'Swiss Museum of Transport' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '15:00', event: '琉森湖畔慢跑或散步，享受悠閒時光。', type: 'activity', image: '', location: 'Lake Lucerne Promenade' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '18:00', event: '慶祝晚餐：Stadtkeller (瑞士民俗表演餐廳)。', type: 'food', location: 'Stadtkeller Lucerne' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '20:30', event: '返回飯店 Hotel Central Luzern 整理行李。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>day: 10, date: '4/7', title: '蘇黎世歸途', subtitle: '最後衝刺採買', distance: '火車 1hr', transportCost: '$0 (STP)', mainIcon: '✈️', food: '超市烤雞、手工巧克力', themeColor: 'from-rose-200 to-red-500', mapPos: { x: 80, y: 25 }, mapLabelOffset: 'left',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeline: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '08:30', event: '辦理退房，由 Hotel Central Luzern 出發。最後確認行李。', type: 'hotel', location: 'Hotel Central Luzern, Morgartenstrasse 4, 6003 Luzern, 瑞士' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '09:30', event: '搭火車前往蘇黎世。', type: 'transport', location: 'Zurich HB', details: { transport: '火車 Luzern -&gt; Zurich HB/Airport (約 45 - 60 分鐘)。', stpCoverage: '車資全免 (STP全包)' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '10:30', event: '蘇黎世火車站/機場最後購物：Läderach 手工巧克力。', type: 'activity', image: '', location: 'Läderach Zurich Airport' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '11:30', event: '抵達蘇黎世機場，辦理退稅手續。', type: 'activity', location: 'Zurich Airport' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '13:30', event: '蘇黎世機場 (ZRH) 起飛，帶著美好回憶返家。', type: 'flight', location: 'Zurich Airport', details: { transport: '飛機起飛 (飛行時間 12 小時)', stpCoverage: 'N/A', description: '告別美麗的阿爾卑斯山與湖泊，搭乘 13:30 的航班返回香港。' } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{ time: '07:05 (+1)', event: '抵達香港國際機場 (HKG)。', type: 'flight', location: 'Hong Kong International Airport', details: { transport: '飛機抵達', stpCoverage: 'N/A', description: '結束完美的瑞士十日之旅，回到溫暖的家！' } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const foodList = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '起司鍋 (Cheese Fondue)', price: 'CHF 35-50 (約 HKD 308-440)', icon: '🧀', day: 6 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '瑞士薯餅 (Rösti)', price: 'CHF 20-30 (約 HKD 176-264)', icon: '🥔', day: 2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '烤起司 (Raclette)', price: 'CHF 15-25 (約 HKD 132-220)', icon: '🧀', day: null },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '蘇黎世小牛肉', price: 'CHF 35-45 (約 HKD 308-396)', icon: '🥩', day: 1 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '馬卡龍 (Luxemburgerli)', price: 'CHF 15-30 (約 HKD 132-264)', icon: '🧁', day: 1 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '手工巧克力', price: '視重量', icon: '🍫', day: 10 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ name: '超市烤雞', price: 'CHF 10-15 (約 HKD 88-132)', icon: '🍗', day: 10 }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const slideShowHighlights = itineraryData.flatMap(d =&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>d.timeline</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.filter(t =&gt; t.image &amp;&amp; t.image.includes('http'))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.map(t =&gt; ({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>day: d.day,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>event: t.event.split('：')[0].replace('。', ''),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>image: t.image,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>description: t.details?.description || d.subtitle</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// --- 輔助組件 ---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const ModalTimelineItem = ({ item }) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const getIcon = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>switch (item.type) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>case 'flight': return &lt;Icon name="Plane" size={18} className="text-indigo-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>case 'transport': return &lt;Icon name="Train" size={18} className="text-blue-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>case 'food': return &lt;Icon name="Utensils" size={18} className="text-orange-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>case 'attraction': return &lt;Icon name="Camera" size={18} className="text-green-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>case 'hotel': return &lt;Icon name="MapPin" size={18} className="text-red-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>default: return &lt;Icon name="Clock" size={18} className="text-gray-500" /&gt;;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="relative pl-8 sm:pl-32 py-4 group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="hidden sm:block absolute left-0 top-5 w-24 text-right font-bold text-gray-600 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{item.time}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="absolute left-0 sm:left-28 top-5 w-6 h-6 rounded-full bg-white border-4 border-gray-200 shadow-sm flex items-center justify-center z-10 group-hover:border-blue-400 transition-colors"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="w-2 h-2 rounded-full bg-gray-400 group-hover:bg-blue-500" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="sm:hidden font-bold text-blue-600 mb-1 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;Icon name="Clock" size={14} /&gt; {item.time}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-start gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="mt-1 bg-gray-50 p-2 rounded-lg"&gt;{getIcon()}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p className="text-gray-800 leading-relaxed font-medium"&gt;{item.event}&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{item.details &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="mt-3 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{(item.details.transport || item.details.stpCoverage) &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-start gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center gap-1 text-blue-700 font-bold shrink-0 text-xs mt-0.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;Icon name="Train" size={14} /&gt; 交通：</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="text-gray-700 text-xs leading-relaxed flex-1"&gt;{item.details.transport}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{item.details.stpCoverage &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className={`px-2 py-1 rounded text-[11px] font-bold shrink-0 shadow-sm self-start sm:self-center ${item.details.stpCoverage.includes('全免') || item.details.stpCoverage.includes('免費') ? 'bg-green-100 text-green-700 border-green-200' : 'bg-orange-100 text-orange-700 border-orange-200'} border`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>STP: {item.details.stpCoverage}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{(item.details.description || item.details.ticket || item.details.openTime) &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="bg-gray-50 border border-gray-100 rounded-lg p-3 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{item.details.description &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;p className="text-gray-600 leading-relaxed text-[13px]"&gt;{item.details.description}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex flex-wrap gap-4 text-xs pt-1 border-t border-gray-200/60 mt-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{item.details.openTime &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span className="flex items-center gap-1.5 text-gray-500 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;Icon name="Clock" size={13} className="text-gray-400"/&gt; {item.details.openTime}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{item.details.ticket &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span className="flex items-center gap-1.5 text-gray-500 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;Icon name="Ticket" size={13} className="text-amber-500"/&gt; {item.details.ticket}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{item.location &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;a<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>href={`https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(item.location)}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>target="_blank"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>rel="noopener noreferrer"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={(e) =&gt; e.stopPropagation()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 py-1.5 px-3 rounded-full transition-colors border border-blue-100 shadow-sm hover:shadow"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="Navigation" size={14} className="text-blue-500" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>Google Maps 導航</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{item.image &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="mt-4 relative rounded-xl overflow-hidden shadow-md group border border-gray-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>src={item.image}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>alt={item.event}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className="w-full h-48 md:h-56 object-cover transform group-hover:scale-105 transition-transform duration-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// --- 主組件 ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const App = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [selectedDay, setSelectedDay] = useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [hoveredDay, setHoveredDay] = useState(null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, isPast: false });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [currentSlide, setCurrentSlide] = useState(0);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [isMenuOpen, setIsMenuOpen] = useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [chfValue, setChfValue] = useState(1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [hkdValue, setHkdValue] = useState(8.8);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const exchangeRate = 8.8;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [isChecklistOpen, setIsChecklistOpen] = useState(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [checkedItems, setCheckedItems] = useState([]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const handleChfChange = (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const val = e.target.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setChfValue(val);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setHkdValue(val ? (val * exchangeRate).toFixed(1) : '');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const handleHkdChange = (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const val = e.target.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setHkdValue(val);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setChfValue(val ? (val / exchangeRate).toFixed(2) : '');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const scrollToSection = (id) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setIsMenuOpen(false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const element = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (element) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const yOffset = -40;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>window.scrollTo({ top: y, behavior: 'smooth' });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const toggleCheck = (item) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setCheckedItems(prev =&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prev.includes(item) ? prev.filter(i =&gt; i !== item) : [...prev, item]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>useEffect(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (selectedDay !== null || isChecklistOpen) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>document.body.style.overflow = 'hidden';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>document.body.style.overflow = 'unset';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return () =&gt; { document.body.style.overflow = 'unset'; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, [selectedDay, isChecklistOpen]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>useEffect(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const targetDate = new Date('2026-03-29T00:25:00+08:00').getTime();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const timer = setInterval(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const now = new Date().getTime();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const difference = targetDate - now;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (difference &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeLeft({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>days: Math.floor(difference / (1000 * 60 * 60 * 24)),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>seconds: Math.floor((difference % (1000 * 60)) / 1000),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>isPast: false</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeLeft(prev =&gt; ({ ...prev, isPast: true }));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>clearInterval(timer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}, 1000);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return () =&gt; clearInterval(timer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, []);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>useEffect(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (slideShowHighlights.length === 0) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const slideTimer = setInterval(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>setCurrentSlide(prev =&gt; (prev + 1) % slideShowHighlights.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}, 5000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return () =&gt; clearInterval(slideTimer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, []);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const nextSlide = () =&gt; setCurrentSlide(prev =&gt; (prev + 1) % slideShowHighlights.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const prevSlide = () =&gt; setCurrentSlide(prev =&gt; (prev === 0 ? slideShowHighlights.length - 1 : prev - 1));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const svgPathPoints = itineraryData.map(d =&gt; `${d.mapPos.x},${d.mapPos.y}`).join(' ');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="min-h-screen bg-[#f0f4f8] text-gray-800 font-sans relative overflow-x-hidden selection:bg-blue-200"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="fixed inset-0 pointer-events-none opacity-40 z-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="absolute top-0 right-0 w-[400px] h-[400px] bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="absolute -bottom-32 left-20 w-[600px] h-[600px] bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="fixed top-6 right-6 z-40"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>onClick={() =&gt; setIsMenuOpen(!isMenuOpen)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>className="w-12 h-12 bg-white/90 backdrop-blur-md border border-white rounded-full shadow-lg flex items-center justify-center text-blue-900 hover:bg-blue-50 hover:scale-105 transition-all focus:outline-none z-50 relative"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{isMenuOpen ? &lt;Icon name="X" size={24} /&gt; : &lt;Icon name="Menu" size={24} /&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{isMenuOpen &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="absolute top-16 right-0 w-72 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl border border-white/50 animate-slide-up origin-top-right overflow-hidden flex flex-col"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-3 space-y-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; { setIsChecklistOpen(true); setIsMenuOpen(false); }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 text-blue-900 font-bold transition-colors text-left"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="ListChecks" size={18} className="text-blue-500"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>出發前檢查清單</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; scrollToSection('highlights-section')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 text-blue-900 font-bold transition-colors text-left"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="Camera" size={18} className="text-blue-500"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>重點活動</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; scrollToSection('food-section')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 text-blue-900 font-bold transition-colors text-left"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="Utensils" size={18} className="text-blue-500"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>必吃美食清單</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={() =&gt; scrollToSection('equipment-section')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 text-blue-900 font-bold transition-colors text-left"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="Info" size={18} className="text-blue-500"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>行前裝備與文化</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="h-px bg-gray-100 mx-4"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-5 bg-gray-50/50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;h3 className="font-bold text-blue-900 flex items-center gap-2 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="Calculator" size={18} className="text-blue-500" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>匯率小工具</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-white p-3 rounded-xl border border-gray-100 mb-4 shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-xs text-gray-500 mb-1 font-medium"&gt;預估匯率&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-sm font-bold text-blue-700"&gt;1 CHF ≈ {exchangeRate} HKD&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-400"&gt;CHF&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>type="number"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>value={chfValue}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>onChange={handleChfChange}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>className="w-full bg-white border border-gray-200 rounded-lg py-2 pl-12 pr-3 text-gray-700 font-medium focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all shadow-inner"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>placeholder="輸入瑞士法郎"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex justify-center -my-1 relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="bg-blue-100 text-blue-600 p-1 rounded-full border border-white shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;Icon name="ArrowRightLeft" size={14} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-400"&gt;HKD&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>type="number"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>value={hkdValue}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>onChange={handleHkdChange}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>className="w-full bg-white border border-gray-200 rounded-lg py-2 pl-12 pr-3 text-gray-700 font-medium focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all shadow-inner"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>placeholder="輸入港幣"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;p className="text-[10px] text-gray-400 mt-4 text-center"&gt;僅供參考，實際匯率以信用卡請款日為準&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="pt-12 pb-8 px-6 text-center relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;Icon name="Mountain" className="absolute top-0 right-10 text-slate-400/10 w-48 h-48 hidden lg:block pointer-events-none text-[192px]" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;Icon name="Snowflake" className="absolute top-10 left-20 text-sky-300/40 w-16 h-16 hidden lg:block pointer-events-none animate-pulse-slow text-[64px]" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;Icon name="Snowflake" className="absolute top-24 left-40 text-blue-200/50 w-10 h-10 hidden lg:block pointer-events-none text-[40px]" /&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-800 to-blue-600 mb-4 tracking-wider drop-shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>瑞士十日尋幽探秘之旅</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-lg md:text-xl text-blue-800/80 font-medium tracking-widest flex items-center justify-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="w-12 h-px bg-blue-300"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>阿爾卑斯雪山漫遊</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="w-12 h-px bg-blue-300"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="mt-8 flex flex-col items-center justify-center animate-fade-in"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="flex items-center gap-2 text-blue-900 font-bold mb-3 bg-blue-100/60 backdrop-blur-sm px-4 py-1.5 rounded-full border border-blue-200 shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;Icon name="Timer" size={16} className="animate-pulse text-blue-600" /&gt; 距離 HKG 航班起飛還剩</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{!timeLeft.isPast ? (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex gap-3 md:gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ label: '天', value: timeLeft.days },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ label: '時', value: timeLeft.hours },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ label: '分', value: timeLeft.minutes },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ label: '秒', value: timeLeft.seconds }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>].map((item, i) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div key={i} className="flex flex-col items-center justify-center bg-white/80 backdrop-blur-md shadow-lg border border-white/60 w-16 h-16 md:w-20 md:h-20 rounded-2xl group hover:-translate-y-1 transition-transform duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="text-2xl md:text-3xl font-black text-blue-600 drop-shadow-sm"&gt;{item.value.toString().padStart(2, '0')}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="text-[10px] md:text-xs font-bold text-blue-900/60"&gt;{item.label}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>) : (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="text-xl font-bold text-blue-600 bg-white/90 backdrop-blur-md px-6 py-3 rounded-2xl shadow-lg border border-blue-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>✈️ 旅程已經展開！祝您有趟美好的瑞士之旅！</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-10 relative z-10 flex flex-col xl:flex-row gap-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;section className="w-full xl:w-[65%] 2xl:w-[70%] relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-[16/10] bg-[#f0f4f8] rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="absolute inset-0 bg-[#e2efe9]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>src="https://vgkahmefqqztzmxwcunu.supabase.co/storage/v1/object/sign/swiss/swiss.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zZjlhMzZkZS00ZTJlLTQxOWItOWMzNS0zZjdjY2I4YTNlMWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzd2lzcy9zd2lzcy5wbmciLCJpYXQiOjE3NzE4OTYwMDksImV4cCI6MTgwMzQzMjAwOX0.1mhni3JnEkapWXeT7TJKaBUgFQDxovOE9aQtQ5Bgtm0"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alt="插畫風瑞士探險地圖"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="w-full h-full object-cover mix-blend-multiply opacity-90"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="absolute inset-0 bg-gradient-to-tr from-slate-900/20 via-transparent to-blue-900/10 pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;Icon name="Compass" className="absolute top-6 right-6 text-slate-800/30 w-16 h-16 drop-shadow-md pointer-events-none text-[64px]" /&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-lg z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;polyline</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>points={svgPathPoints}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fill="none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>stroke="white"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeWidth="0.8"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeLinecap="round"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeLinejoin="round"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="opacity-70"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;polyline</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>points={svgPathPoints}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fill="none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>stroke="#0ea5e9"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeWidth="0.5"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeDasharray="1.5 1.5"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeLinecap="round"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>strokeLinejoin="round"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="animate-dash"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{itineraryData.map((day) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const getOffsetClass = (offset) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>switch(offset) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>case 'top': return 'bottom-full left-1/2 -translate-x-1/2 mb-2 md:mb-3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>case 'bottom': return 'top-full left-1/2 -translate-x-1/2 mt-2 md:mt-3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>case 'left': return 'right-full top-1/2 -translate-y-1/2 mr-2 md:mr-3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>case 'right': return 'left-full top-1/2 -translate-y-1/2 ml-2 md:ml-3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>default: return 'bottom-full left-1/2 -translate-x-1/2 mb-2 md:mb-3';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>key={day.day}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; setSelectedDay(day)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onMouseEnter={() =&gt; setHoveredDay(day)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onMouseLeave={() =&gt; setHoveredDay(null)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onFocus={() =&gt; setHoveredDay(day)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onBlur={() =&gt; setHoveredDay(null)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className="absolute transform -translate-x-1/2 -translate-y-1/2 z-20 hover:z-50 focus:z-50 active:z-50 focus:outline-none group cursor-pointer"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>style={{ left: `${day.mapPos.x}%`, top: `${day.mapPos.y}%` }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>aria-label={`查看 Day ${day.day} 行程`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="relative flex flex-col items-center justify-center pointer-events-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="mb-1 px-2.5 py-0.5 bg-white/80 backdrop-blur-md rounded-full text-[10px] md:text-xs font-bold text-blue-900 shadow-[0_2px_4px_rgba(0,0,0,0.1)] border border-white/80 group-hover:-translate-y-1 transition-transform duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>DAY {day.day}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="relative flex items-center justify-center w-6 h-6 md:w-8 md:h-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className={`absolute inset-0 bg-gradient-to-br ${day.themeColor} rounded-full opacity-50 animate-ping`} style={{ animationDuration: '2s' }}&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className="absolute inset-1 bg-white/60 backdrop-blur-sm rounded-full border border-white shadow-sm transition-transform duration-300 group-hover:scale-125"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className={`relative w-2.5 h-2.5 bg-gradient-to-br ${day.themeColor} rounded-full shadow-sm z-10`}&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className={`absolute ${getOffsetClass(day.mapLabelOffset)} px-3 py-1.5 bg-white/95 backdrop-blur-md rounded-lg shadow-lg border border-gray-100 hidden md:block opacity-0 group-hover:opacity-100 transition-all duration-300 scale-95 group-hover:scale-100 origin-center pointer-events-none whitespace-nowrap`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-xs font-bold text-slate-800"&gt;{day.title}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>})}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className={`absolute bottom-6 right-6 w-[280px] bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/60 p-5 transition-all duration-300 transform z-30 hidden md:block pointer-events-none ${hoveredDay ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-8 opacity-0 scale-95'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{hoveredDay &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="flex items-start gap-3 mb-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-3xl bg-blue-50/50 p-2 rounded-xl drop-shadow-sm"&gt;{hoveredDay.mainIcon}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="text-[11px] text-blue-600 font-extrabold tracking-wider bg-blue-50 px-2 py-0.5 rounded-full"&gt;DAY {hoveredDay.day} • {hoveredDay.date}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;h4 className="text-base font-bold text-slate-800 leading-tight mt-1"&gt;{hoveredDay.title}&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;p className="text-xs text-slate-500 font-medium mt-0.5"&gt;{hoveredDay.subtitle}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="space-y-1.5 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="text-xs font-bold text-slate-700 mb-1 flex items-center gap-1"&gt;&lt;Icon name="MapPin" size={12} className="text-blue-500"/&gt; 主要行程&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{hoveredDay.timeline</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>.filter(t =&gt; t.type === 'attraction' || t.type === 'activity' || t.type === 'flight')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>.slice(0, 3)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>.map((t, i) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div key={i} className="text-[11px] text-slate-600 flex items-start gap-1.5 line-clamp-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;span className="text-blue-400 mt-[3px] text-[8px]"&gt;◆&lt;/span&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;span className="truncate" title={t.event}&gt;{t.event.split('：')[0].replace('。', '')}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{hoveredDay.timeline.filter(t =&gt; t.type === 'attraction' || t.type === 'activity').length === 0 &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className="text-[11px] text-slate-500 italic"&gt;長途移動或市區自由活動&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="mt-4 pt-3 border-t border-slate-200/60 flex justify-between items-center text-[11px] font-bold"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-slate-400 flex items-center gap-1"&gt;&lt;Icon name="Train" size={12}/&gt; {hoveredDay.transportCost}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-blue-600 flex items-center gap-1"&gt;點擊地標展開 &lt;Icon name="ArrowRightLeft" size={10} className="mt-0.5"/&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p className="text-center text-slate-500 text-sm mt-4 font-medium flex items-center justify-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;Icon name="MapPin" size={16}/&gt; 點擊地圖上的站點查看每日詳細行程</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;aside className="w-full xl:w-[35%] 2xl:w-[30%] space-y-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div id="highlights-section" className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 scroll-mt-24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;Icon name="Camera" size={24} className="text-blue-500"/&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>重點活動</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{slideShowHighlights.length &gt; 0 &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="relative w-full h-[250px] sm:h-[300px] rounded-2xl overflow-hidden shadow-lg border border-white group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{slideShowHighlights.map((slide, index) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>key={index}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>src={slide.image}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>alt={slide.event}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>className={`w-full h-full object-cover transition-transform duration-[10s] ease-out ${index === currentSlide ? 'scale-110' : 'scale-100'}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="absolute bottom-0 left-0 right-0 p-5 text-white"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="inline-block bg-blue-500/80 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider mb-2 border border-blue-400/50 shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>DAY {slide.day}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;h4 className="text-lg font-black mb-1 drop-shadow-md leading-tight line-clamp-1"&gt;{slide.event}&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;p className="text-[11px] text-slate-200 font-medium drop-shadow-sm line-clamp-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>{slide.description}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>))}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onClick={prevSlide}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 shadow-sm"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;Icon name="ChevronLeft" size={20} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>onClick={nextSlide}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 shadow-sm"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;Icon name="ChevronRight" size={20} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{slideShowHighlights.map((_, index) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>key={index}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>onClick={() =&gt; setCurrentSlide(index)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${index === currentSlide ? 'bg-white w-4' : 'bg-white/50 hover:bg-white/80'}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>aria-label={`切換至第 ${index + 1} 張照片`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div id="food-section" className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 scroll-mt-24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-xl font-bold text-orange-600 mb-4 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;Icon name="Utensils" size={24} className="text-orange-500" /&gt; 必吃美食清單</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{foodList.map((food, idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div key={idx} className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl border border-orange-100 shadow-sm hover:shadow-md transition-shadow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-2xl drop-shadow-sm"&gt;{food.icon}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;p className="font-bold text-gray-800 text-sm"&gt;{food.name}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;p className="text-[11px] text-orange-600 font-bold"&gt;{food.price}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{food.day &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="text-[10px] font-bold bg-white px-2 py-1 rounded-full text-orange-500 border border-orange-100 shadow-sm whitespace-nowrap"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>Day {food.day}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div id="equipment-section" className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 scroll-mt-24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;Icon name="Info" size={24} className="text-blue-500" /&gt; 行前裝備與文化</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ul className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;li className="flex gap-3 items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-blue-100 p-2 rounded-xl text-blue-600 mt-1"&gt;&lt;Icon name="Wind" size={16} /&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="font-bold text-gray-800 text-sm"&gt;洋蔥式穿法&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="text-xs text-gray-600 leading-relaxed"&gt;平地約 5-15°C，高山可能 -5°C。底層排汗、中層保暖、外層防風防水。雪地必備墨鏡防雪盲。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;li className="flex gap-3 items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-sky-100 p-2 rounded-xl text-sky-600 mt-1"&gt;&lt;Icon name="Heart" size={16} /&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="font-bold text-gray-800 text-sm"&gt;安靜禮節&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="text-xs text-gray-600 leading-relaxed"&gt;晚上10點後避免喧嘩或洗澡水聲過大。火車上請輕聲細語，尊重當地文化。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;li className="flex gap-3 items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-indigo-100 p-2 rounded-xl text-indigo-600 mt-1"&gt;&lt;Icon name="Clock" size={16} /&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="font-bold text-gray-800 text-sm"&gt;極度準時&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="text-xs text-gray-600 leading-relaxed"&gt;瑞士交通分秒不差，務必提早 5 分鐘抵達月台等待。推薦下載 SBB Mobile App。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;li className="flex gap-3 items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-slate-200 p-2 rounded-xl text-slate-700 mt-1"&gt;&lt;Icon name="AlertTriangle" size={16} /&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="font-bold text-gray-800 text-sm"&gt;高山症預防&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="text-xs text-gray-600 leading-relaxed"&gt;Day 2-3、4-5 登高超過 2500m 時，動作放慢、多喝水。有頭痛請立即下山。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/aside&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{selectedDay &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" onClick={() =&gt; setSelectedDay(null)}&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="bg-[#fafaf9] w-full max-w-3xl max-h-[90vh] rounded-[2rem] shadow-2xl relative flex flex-col overflow-hidden animate-slide-up border border-white" onClick={(e) =&gt; e.stopPropagation()}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className={`p-6 sm:p-8 bg-gradient-to-r ${selectedDay.themeColor} text-white shrink-0 relative overflow-hidden`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={(e) =&gt; { e.stopPropagation(); setSelectedDay(null); }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 bg-black/20 hover:bg-black/40 rounded-full flex items-center justify-center transition-all text-white backdrop-blur-sm z-50 cursor-pointer shadow-sm hover:scale-110"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>aria-label="Close modal"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="X" size={24} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="relative z-10 pointer-events-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center gap-3 mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-sm font-bold tracking-widest"&gt;DAY {selectedDay.day}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="font-medium opacity-90"&gt;{selectedDay.date}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 className="text-3xl sm:text-4xl font-extrabold mb-2 text-shadow-sm"&gt;{selectedDay.title}&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-white/90 font-medium text-lg"&gt;{selectedDay.subtitle}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-6 sm:p-8 overflow-y-auto flex-1 scroll-smooth bg-transparent custom-scrollbar relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="max-w-2xl mx-auto relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="absolute left-3 sm:left-[7.1rem] top-4 bottom-0 w-0.5 bg-gradient-to-b from-gray-200 via-gray-300 to-transparent"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="space-y-2 pb-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{selectedDay.timeline.map((item, idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;ModalTimelineItem key={idx} item={item} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-4 bg-white border-t border-gray-100 flex justify-between items-center text-sm font-medium shrink-0 rounded-b-[2rem]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span className="flex items-center gap-1.5 text-gray-600 bg-gray-50 px-3 py-1.5 rounded-lg"&gt;&lt;Icon name="Train" size={16} className="text-blue-500" /&gt; 全日預估交通費: {selectedDay.transportCost}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={(e) =&gt; { e.stopPropagation(); setSelectedDay(null); }}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="px-6 py-2 bg-gray-900 text-white rounded-xl hover:bg-gray-800 transition-colors shadow-md cursor-pointer z-10 relative"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>關閉地圖</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>)}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{isChecklistOpen &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="absolute inset-0 bg-slate-900/70 backdrop-blur-md" onClick={() =&gt; setIsChecklistOpen(false)}&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="bg-[#f0f4f8] w-full max-w-4xl max-h-[90vh] rounded-[2rem] shadow-2xl relative flex flex-col overflow-hidden animate-slide-up border border-white" onClick={(e) =&gt; e.stopPropagation()}&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-6 sm:p-8 bg-gradient-to-r from-slate-800 to-blue-600 text-white shrink-0 relative overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;Icon name="Snowflake" className="absolute -bottom-4 -left-4 text-white/10 w-32 h-32 pointer-events-none text-[128px]" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>onClick={(e) =&gt; { e.stopPropagation(); setIsChecklistOpen(false); }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 bg-black/20 hover:bg-black/40 rounded-full flex items-center justify-center transition-all text-white backdrop-blur-sm z-50 cursor-pointer shadow-sm hover:scale-110"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Icon name="X" size={24} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="relative z-10 pointer-events-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center gap-3 mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="bg-white/20 backdrop-blur-md p-2 rounded-xl text-white shadow-sm flex items-center justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;Icon name="ListChecks" size={24} /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 className="text-3xl sm:text-4xl font-extrabold mb-2 text-shadow-sm"&gt;出發前檢查清單&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-white/90 font-medium text-lg"&gt;打包行李不遺漏，安心出發遊瑞士！&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="mt-6 flex items-center gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="flex-1 h-3 bg-black/20 rounded-full overflow-hidden backdrop-blur-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>className="h-full bg-white transition-all duration-500 ease-out rounded-full"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>style={{<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>width: `${(checkedItems.length / checklistData.reduce((acc, cat) =&gt; acc + cat.items.length, 0)) * 100}%`<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;span className="font-bold text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{checkedItems.length} / {checklistData.reduce((acc, cat) =&gt; acc + cat.items.length, 0)} 完成</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="p-6 sm:p-8 overflow-y-auto flex-1 scroll-smooth bg-transparent custom-scrollbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{checklistData.map((category, idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div key={idx} className="bg-white/90 backdrop-blur-md rounded-2xl p-5 shadow-sm border border-white hover:shadow-md transition-shadow"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-blue-100 pb-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="text-2xl"&gt;{category.icon}&lt;/span&gt; {category.category}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;ul className="space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{category.items.map((item, itemIdx) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>const isChecked = checkedItems.includes(item);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;li<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>key={itemIdx}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>onClick={() =&gt; toggleCheck(item)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>className={`flex items-start gap-3 p-2 rounded-xl cursor-pointer transition-colors ${isChecked ? 'bg-sky-50/50' : 'hover:bg-slate-50'}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;button className={`mt-0.5 shrink-0 transition-colors ${isChecked ? 'text-blue-500' : 'text-gray-300'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                  </span>{isChecked ? &lt;Icon name="CheckCircle2" size={20} /&gt; : &lt;Icon name="Circle" size={20} /&gt;}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span className={`text-sm leading-relaxed transition-all ${isChecked ? 'text-slate-400 line-through' : 'text-slate-700 font-medium'}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                  </span>{item}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const root = ReactDOM.createRoot(document.getElementById('root'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>root.render(&lt;App /&gt;);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
